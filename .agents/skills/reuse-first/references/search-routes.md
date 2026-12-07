@@ -10,6 +10,10 @@ These are source families and example destinations, not a mandatory provider lis
 
 General web search bridges sources for every route. For a technical standard use its issuing body; for relevant commercial products use official manufacturer docs and independent reviews. Patent databases (Google Patents, Espacenet, KIPRIS etc.) are optional cross-route sources when invention history or technical disclosures matter; not a freedom-to-operate opinion. Do not turn a technical investigation into patent clearance or shopping unless requested.
 
+## User-required sources
+
+Domain experts can supply specialist sites, paper indexes, repositories, YouTube channels, community forums, manufacturers or individual pages. Add them to the relevant route before selecting generic search providers. Distinguish a single page from a site/channel-wide search; do not infer exhaustive crawling from a URL. Use authorized connectors for connected/private URLs and ordinary direct access or domain-filtered web queries for public sources, as available. For each required source log the original URL/name, requested scope, actual access method, coverage (inspected / partial / inaccessible / waived), relevant evidence or no relevant findings, and reason for any gap. A failed access attempt does not satisfy content inspection; if necessary request a user-provided excerpt without claiming it was checked. Do not bypass authentication or access controls. Unless the user restricts the scope, cross-check beyond these sources to avoid source bias.
+
 ## Research
 
 - Query by phenomenon, problem, method, application domain, synonyms and survey/review terminology; use citations and authors to find foundational and follow-up work.

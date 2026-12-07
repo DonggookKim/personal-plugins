@@ -8,11 +8,19 @@ Adapt the report to the user; no invented fields or quantitative scores.
 - Constraints and assumptions:
 - Primary route / secondary routes and reasons:
 - Depth: quick check / focused comparison / broad survey.
+- Required sources: list URLs/site/channel and requested scope; or none confirmed / not confirmed (non-interactive or immediate execution). Optional user-provided leads:
 
 ## Search record
 | Route | Source family / actual platform | Access method and query/concept | Coverage / gaps |
 | --- | --- | --- | --- |
 | | | | |
+
+## Required-source coverage
+| Required source / URL | Requested scope | Actual access / coverage | Findings or reason for gap |
+| --- | --- | --- | --- |
+| | | | |
+
+Omit the table if no required sources were supplied; report whether none were confirmed or the question was bypassed. A source attempted but inaccessible is not verified.
 
 ## Findings
 | Prior work | Route / evidence type | What it establishes and useful artifacts (links) | Relevance, limitations, unknowns |

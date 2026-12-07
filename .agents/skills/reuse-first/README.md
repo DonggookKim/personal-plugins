@@ -3,7 +3,7 @@
 A ChatGPT-first, Codex-compatible prior-work investigation and optional reuse decision workflow. The canonical source is [SKILL.md](SKILL.md) and its references. No scripts, MCP service or API key are required.
 
 ## Research routes
-Classify the requested evidence before searching: Research (theory/papers), Implementation (software/code), Making (physical builds/video/designs). Mixed routes are supported. See [search routes](references/search-routes.md). A broad survey does not require an adoption decision.
+Classify the requested evidence before searching: Research (theory/papers), Implementation (software/code), Making (physical builds/video/designs). Mixed routes are supported. Before substantial interactive searching, ask once whether the user has any domain-specific sources that must be included, unless already resolved; report their actual coverage and any access gaps. See [search routes](references/search-routes.md). A broad survey does not require an adoption decision.
 
 ## ChatGPT
 As of 2026-12-07, [standalone Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) are documented for eligible Business, Enterprise, Healthcare and Edu accounts. In supported accounts: Plugins > Skills > Add > Upload from your computer, then select the skill or ask for its workflow.
