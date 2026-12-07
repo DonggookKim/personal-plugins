@@ -1,24 +1,38 @@
-# Decision record
+# Prior-work report / optional decision record
 
-Use only sections relevant to the decision. No invented fields or quantitative scores.
+Adapt the report to the user; no invented fields or quantitative scores.
 
-- Decision question:
-- Required outcome / non-negotiable constraints:
-- Existing project / native capabilities:
-- Search scope: channels used, queries or concepts, date, skipped channels and why.
-- Candidate evidence: label each source as official documentation, source code, paper, third-party report, or measured result. Include URL, date/version/commit if available, and verification limits.
+## Research brief
+- User intent and desired outcome (separate from proposed solution):
+- Desired prior-work evidence/deliverable:
+- Constraints and assumptions:
+- Primary route / secondary routes and reasons:
+- Depth: quick check / focused comparison / broad survey.
 
-| Candidate | Hard requirements (pass/fail/unknown + reason) | Integration / operation | Maintenance / security / privacy | License / cost / lock-in | Evidence / unknowns |
-| --- | --- | --- | --- | --- | --- |
-| Existing/native option | | | | | |
-| Upstream option | | | | | |
-| Minimal custom option, only if justified | | | | | |
+## Search record
+| Route | Source family / actual platform | Access method and query/concept | Coverage / gaps |
+| --- | --- | --- | --- |
+| | | | |
+
+## Findings
+| Prior work | Route / evidence type | What it establishes and useful artifacts (links) | Relevance, limitations, unknowns |
+| --- | --- | --- | --- |
+| | | | |
+
+Group multiple artifacts for the same work. Include dates/versions when available; distinguish original evidence, source claims and inference; state whether content was inspected or merely discovered. Use route-specific fields from search-routes.md. For a survey, group by approach, report useful examples and gaps, and stop here if no decision is requested.
+
+## Optional adoption decision
+| Candidate | Hard requirements (pass/fail/unknown + reason) | Practical fit / effort | Risks, license, cost | Remaining evidence |
+| --- | --- | --- | --- | --- |
+| Existing/native option | | | | |
+| Upstream option | | | | |
 
 - Primary disposition: USE_EXISTING / REUSE_UPSTREAM / EXTEND_OR_COMPOSE / POC / REFERENCE / BUILD_MINIMAL / DEFER
-- Rationale and rejected alternatives:
-- Remaining gaps and smallest next action:
-- Search stopping reason and confidence limitations:
-- Approval status and actual execution: distinguish proposed, approved, inspected, and tested.
+- Rationale, rejected alternatives, concrete gaps, and smallest next action:
+- Approval status and actual execution: distinguish proposed, approved, inspected and tested.
 
 ## Optional PoC handoff
-Hypothesis; existing baseline; inputs/fixtures and versions; controlled variables; expected observable result and negative control where practical; cost/time/resource limits; reproducible command or plan; acceptance and failure criteria. Use create-test (#6) if available. No experiment is authorized solely by this template.
+Hypothesis; existing baseline; inputs/fixtures and versions; controlled variables; observable success/failure and negative control where practical; cost/time/resource limits; reproducible plan. Use create-test (#6) if available. No experiment is authorized solely by this template.
+
+## Limits
+Actual search scope, unavailable/skipped channels, stopping reason, confidence limitations and unresolved questions.
