@@ -1,6 +1,92 @@
 # Personal Plugins
 
-개인적으로 쓰는 ChatGPT/Codex Skill, MCP, 외부 개발 에이전트 연동을 기록하고 실험하는 저장소입니다. MKM 등 실제 프로젝트 코드는 이 저장소에 복제하지 않습니다.
+Codex, Claude Code 등 Agent Skills 지원 에이전트에서 재사용할 개인용 Skill과 개발 도구 모음입니다. MKM 등 실제 프로젝트 코드는 복제하지 않습니다.
+
+## Quick Start — GitHub Release
+
+사용자는 main이 아니라 [GitHub Releases](https://github.com/DonggookKim/personal-plugins/releases)의 게시된 버전을 설치합니다. 아래는 첫 릴리스 `v0.1.0` 예시입니다. 해당 릴리스가 게시되었는지 먼저 확인하고 원하는 태그로 바꾸세요. 저장소가 비공개이면 접근 권한과 `gh auth login`이 필요합니다.
+
+공통 준비 (macOS/Linux/WSL, GitHub CLI 및 unzip 설치):
+
+```bash
+TAG=v0.1.0
+DIR="$HOME/.local/share/personal-plugins/$TAG"
+mkdir -p "$DIR"
+gh release download "$TAG" --repo DonggookKim/personal-plugins \
+  --pattern "personal-plugins-$TAG.zip" --dir "$DIR"
+unzip "$DIR/personal-plugins-$TAG.zip" -d "$DIR"
+```
+
+### Codex CLI
+
+```bash
+codex plugin marketplace add "$DIR"
+codex plugin add personal-plugins@personal-plugins
+codex plugin list
+```
+
+새 Codex 세션에서 `$project-resume`, `$prior-work-research`, `$create-test`를 요청합니다. 설치한 CLI가 plugin add를 지원하지 않으면 최신 CLI로 업데이트하거나 `codex` 실행 후 `/plugins`에서 marketplace의 personal-plugins를 설치합니다.
+
+### Claude Code CLI
+
+```bash
+claude plugin validate "$DIR"
+claude plugin marketplace add "$DIR"
+claude plugin install personal-plugins@personal-plugins
+claude plugin list
+```
+
+새 세션에서 `/personal-plugins:project-resume`, `/personal-plugins:prior-work-research`, `/personal-plugins:create-test`를 사용합니다.
+
+### 업데이트 및 롤백
+
+새 버전의 Release를 위 공통 준비 명령으로 별도 디렉터리에 다운로드합니다. 해당 에이전트에서 기존 plugin과 marketplace를 제거하고 새 DIR로 설치 명령을 다시 수행하세요. 삭제는 이 Plugin의 등록에만 적용합니다. 이전 디렉터리를 남겨두면 같은 절차로 롤백할 수 있습니다.
+
+```bash
+# Codex
+codex plugin remove personal-plugins@personal-plugins
+codex plugin marketplace remove personal-plugins
+# Claude Code
+claude plugin uninstall personal-plugins@personal-plugins
+claude plugin marketplace remove personal-plugins
+```
+
+새 세션에서 설치 목록 및 Skill 호출을 확인합니다. GitHub main 변경은 설치된 Release에 자동 반영되지 않습니다. 기존에 같은 Skill을 개별 설치했다면 중복 로딩에 주의하세요.
+
+## 포함된 Skill
+
+| Skill | 목적 | 배포 |
+| --- | --- | --- |
+| [project-resume](.agents/skills/project-resume/SKILL.md) | 프로젝트 현황 및 다음 작업 복원 | Plugin |
+| [prior-work-research](.agents/skills/prior-work-research/SKILL.md) | 선행 연구·구현·제작 사례 조사 | Plugin |
+| [create-test](.agents/skills/create-test/SKILL.md) | 사용자 흐름 중심 Integration/E2E 테스트 | Plugin |
+| [opencode-benchmark](.agents/skills/opencode-benchmark/SKILL.md) | 이 저장소의 OpenCode 모델 비교 | 저장소 전용 (Release 태그 checkout 후 사용) |
+
+범용 Skill 세 개는 단일 Skill-only Plugin으로 배포합니다. 벤치마크는 저장소 루트의 코드·fixture 및 별도 upstream runner에 의존하므로 일반 Plugin에는 포함하지 않습니다. 실제 플랫폼별 자동 호출/행동 평가는 사용 과정에서 보완합니다.
+
+## 개발 및 릴리스
+
+- 원본은 `.agents/skills/`에 하나만 유지합니다. Agent Skills 규격 및 상대 경로 참조를 유지하고 특정 에이전트/도구를 필수로 가정하지 않습니다.
+- main은 최신 통합본입니다. PR로 변경하고 main에 병합합니다.
+- 배포는 저장소 전체 SemVer 태그 `vMAJOR.MINOR.PATCH`로 구분합니다. 수정 PATCH, 기능 추가 MINOR, 호환성 변경 MAJOR를 기본으로 합니다. 게시된 태그나 ZIP을 덮어쓰지 않습니다.
+- PR에서 패키징 검증을 실행하고, 배포할 main commit에 태그를 지정하면 GitHub Actions가 ZIP 및 SHA-256 파일을 생성하여 Release를 게시합니다. main 병합만으로 사용자용 Release는 변경되지 않습니다.
+
+```bash
+git switch main
+git pull --ff-only
+python3 scripts/package_release.py --version 0.1.0 --out dist
+# 검증 후 (예시: 최초 버전; 이미 존재하는 태그는 재사용 금지)
+git tag -a v0.1.0 -m "Release v0.1.0"
+git push origin v0.1.0
+```
+
+Release ZIP에는 두 marketplace manifest와 각각의 host plugin manifest, 동일한 Skill 원본 복사본이 들어갑니다. 생성물은 main에 커밋하지 않습니다. Actions에서 실패하면 원인을 수정하고 새 태그로 배포합니다. 실제 CLI 설치 테스트는 릴리스 검증 항목으로 유지합니다.
+
+공식 규격: [Agent Skills](https://agentskills.io/specification), [Codex CLI](https://learn.chatgpt.com/docs/cli/reference), [OpenAI Plugin 패키징](https://developers.openai.com/plugins/build/plugins), [Claude Code Marketplace](https://code.claude.com/docs/en/plugin-marketplaces).
+
+---
+
+## OpenCode 벤치마크 및 위임 (개발자용)
 
 ## Codex → OpenCode 역할 분담
 
