@@ -1,9 +1,9 @@
 ---
-name: reuse-first
+name: prior-work-research
 description: Investigate prior work before planning a new research direction, software implementation, or physical build. Identify the user's intended outcome, route searches to appropriate academic, code, product, maker, video, or other sources, and synthesize usable evidence and gaps. Use for explicit prior-art searches, technology selection, and nontrivial new designs; not routine maintenance.
 ---
 
-# Reuse first — investigate prior work
+# Prior-work research
 
 The goal is to discover what others have already thought, implemented, or made, so the user can decide what to do next. A useful prior example is valuable even if it cannot be adopted. This skill is read-only research by default, not authorization to install, run external code, purchase, fabricate, upload or modify a project.
 
