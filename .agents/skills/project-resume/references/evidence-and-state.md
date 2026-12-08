@@ -16,6 +16,10 @@ A user decision can determine scope or waive a requirement; it cannot prove a te
 
 Use concise evidence links (issue, PR, comment, commit permalink, check/run, deployment or accessible document). For unavailable links, name the source and its limitations; do not invent references. Distinguish direct observation, reported evidence, inference and unknown. A PR description is a report, not independent test execution. Never expose secrets or private conversation material.
 
+## Conversation evidence
+
+Apply [session-scope.md](session-scope.md) independently of repository retrieval. A session's creation time is not its activity time; substantive assistant result delivery can be relevant even on a day without a new user message. Treat task results as reported evidence until corroborated, and distinguish explicit acknowledgement, prior reporting, approval and verification. Never infer unread status from silence or claim complete session enumeration from a partial search.
+
 ## Efficient retrieval
 
 1. Resolve the actual remote default/target branch and SHA. Use current branch only for explicitly local scope. In a local environment, examples of read-only inspection: git status --short, git log -n 10, git remote -v (do not print embedded credentials), git ls-remote <remote> refs/heads/<branch>. Remote availability and authentication vary. Do not fetch/checkout/reset to answer status.

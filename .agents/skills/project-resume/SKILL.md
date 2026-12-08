@@ -11,13 +11,14 @@ Answer the user's real question: what works now, what remains, and what should h
 
 - Identify the repository, target branch (default branch unless specified), current goal, and whether the request concerns a whole project or a single workstream. Reuse unambiguous conversation/workspace context. Ask only if the target cannot be identified safely.
 - Find the last status report or explicitly requested comparison point when accessible. A remembered decision is a lead, not proof of live state. Do not ask for a checkpoint merely because none exists.
+- Default to `last-day` chat retrieval: identify the last substantive project activity date in the user's local timezone, then inspect project-related sessions active on that date plus outstanding work results and changes since a reliable prior resume report. Follow [session-scope.md](references/session-scope.md) for selection, bounded expansion and fallbacks. Exclude the current resume request itself from the activity anchor.
 - Note the observation time, target ref and resolved SHA where available. Separate local workspace, PR head, integration branch and deployed revision.
 
 ## 2. Reconstruct intent and retrieve current evidence
 
-- Read the applicable repository instructions, README, roadmap/architecture/decision records, and relevant issue acceptance criteria. Recover accessible prior user decisions and the reason for deferred work. Do not require prior chat access or a handoff file.
+- Read the applicable repository instructions, README, roadmap/architecture/decision records, and relevant issue acceptance criteria. Recover accessible prior user decisions and the reason for deferred work within the selected chat scope; consult older decisions only for material dependencies or explicit references. Do not require prior chat access or a handoff file.
 - Query current repository metadata, relevant open issues/PRs, recent merged/closed items and commits; follow explicit dependencies and related reviews. Confirm the latest review and CI for the relevant SHA, and deployed revision or runtime evidence only when relevant and accessible.
-- Use targeted queries, pagination and links rather than dumping every log or file. Expand the scope if a milestone, blocker, linked work or contradictory claim cannot otherwise be explained. Never treat a capped or failed search as exhaustive.
+- Use targeted queries, pagination and links rather than dumping every log or file. Expand only the relevant evidence scope if a milestone, blocker, linked work or contradictory claim cannot otherwise be explained; do not apply the chat date boundary to live repository evidence. Never treat a capped or failed search as exhaustive.
 - For exact evidence routes, precedence and status rules, read [evidence-and-state.md](references/evidence-and-state.md).
 
 ## 3. Reconcile and classify
@@ -34,7 +35,7 @@ Build a compact internal inventory grouped by user-facing capability or workstre
 - If a reliable prior report or reconstructible baseline exists, report meaningful changes first: new completions, new work, regressions/blockers, changed decisions or priorities. Otherwise label the result a current snapshot; do not manufacture a delta.
 - Identify prerequisites, blockers, independent/parallel work, and work waiting for a user decision, data or environment. Do not recommend blocked work as immediately executable.
 - Recommend one to three next actions, ranked by the confirmed goal, risk and dependencies. Include rationale, relevant issue/PR or proposed gap, prerequisites and observable completion/verification criteria. Distinguish user-assigned priority from your recommendation. If nothing is ready, identify the specific unblock action instead.
-- Use [report-template.md](references/report-template.md) as a flexible output contract. Lead with the current phase and answer, then changed/current state, remaining work, recommendations and limitations. Use the user's language. A narrow follow-up deserves a short answer, not a mandatory full report.
+- Use [report-template.md](references/report-template.md) as a flexible output contract. Lead with the current phase and answer, then changed/current state, remaining work, recommendations and limitations. Report the actual chat scope, checkpoint and retrieval limitations; distinguish reported results from user approval. Use the user's language. A narrow follow-up deserves a short answer, not a mandatory full report.
 
 ## 5. Stop at the decision boundary
 
