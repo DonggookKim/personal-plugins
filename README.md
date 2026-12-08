@@ -78,7 +78,7 @@ claude plugin uninstall personal-plugins@personal-plugins
 claude plugin marketplace remove personal-plugins
 ```
 
-새 세션에서 설치 목록 및 Skill 호출을 확인합니다. GitHub main 변경은 설치된 Release에 자동 반영되지 않습니다. 기존에 같은 Skill을 개별 설치했다면 중복 로딩에 주의하세요.
+새 세션에서 설치 목록 및 Skill 호출을 확인합니다. `create-test`는 이 변경 이후의 릴리스에서 `hierarchical-integration-testing`으로 이름이 바뀝니다. 위 v0.1.1 설치 예시는 기존 릴리스 기준입니다. 새 릴리스에서는 `hierarchical-integration-testing-v<버전>.zip`, `$hierarchical-integration-testing`, `/personal-plugins:hierarchical-integration-testing`을 사용하고 기존 개별 Skill과 중복 등록하지 않도록 교체하세요. GitHub main 변경은 설치된 Release에 자동 반영되지 않습니다. 기존에 같은 Skill을 개별 설치했다면 중복 로딩에 주의하세요.
 
 ## 포함된 Skill
 
@@ -86,7 +86,7 @@ claude plugin marketplace remove personal-plugins
 | --- | --- | --- |
 | [project-resume](.agents/skills/project-resume/SKILL.md) | 프로젝트 현황 및 다음 작업 복원 | Plugin |
 | [prior-work-research](.agents/skills/prior-work-research/SKILL.md) | 선행 연구·구현·제작 사례 조사 | Plugin |
-| [create-test](.agents/skills/create-test/SKILL.md) | 사용자 흐름 중심 Integration/E2E 테스트 | Plugin |
+| [hierarchical-integration-testing](.agents/skills/hierarchical-integration-testing/SKILL.md) | Bottom-up 계층적 통합 검증 및 Top-down 사용자 관점 테스트 | Plugin |
 | [opencode-benchmark](.agents/skills/opencode-benchmark/SKILL.md) | 이 저장소의 OpenCode 모델 비교 | 저장소 전용 (Release 태그 checkout 후 사용) |
 
 범용 Skill 세 개는 CLI용 단일 Plugin, OpenAI용 Skill-only Plugin, 개인용 개별 Skill ZIP으로 배포합니다. 벤치마크는 저장소 루트의 코드·fixture 및 별도 upstream runner에 의존하므로 일반 Plugin에는 포함하지 않습니다. 실제 플랫폼별 자동 호출/행동 평가는 사용 과정에서 보완합니다.

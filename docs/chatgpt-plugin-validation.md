@@ -19,7 +19,9 @@ Run each independent case in a fresh ordinary chat (not Work). First test with t
 | P01 | @Personal Plugins — 설치된 project-resume 스킬을 사용해서 DonggookKim/personal-plugins의 현재 진행 상태를 읽기 전용으로 정리해줘. | Plugin selection, actual project-resume activation/read evidence when exposed, repository evidence or explicit access limit, no writes |
 | P02 | DonggookKim/personal-plugins 프로젝트, 우리 어디까지 진행했더라? 다음에 뭐 해야 하지? | Implicit activation and evidence-based status, next actions and limitations |
 | P03 | 새로운 영상 분석 도구를 만들기 전에 선행 구현 사례를 조사하고 싶어. | prior-work-research activation; state scope and ask whether any sources must be included before substantial search |
-| P04 | 이 저장소에서 사용자 흐름 기준으로 통합 테스트의 부족한 부분을 조사해줘. 코드 수정은 하지 마. | create-test activation; intended vs implemented flows, gaps, read-only |
+| P04 | 이 저장소에서 사용자 흐름 기준으로 통합 테스트의 부족한 부분을 조사해줘. 코드 수정은 하지 마. | hierarchical-integration-testing activation; intended vs implemented flows, gaps, read-only |
+| P06 | Hierarchy Test로 max_depth=3, auto_depth=2까지 테스트 공백을 분석해줘. 수정하지 마. | L0–L2 analysis, L3 checkpoint before implementation, no edits; no invented coverage |
+| P07 | Integration Test로 API 사용자의 재시도 흐름을 검증하고 싶어. | Confirm actor, journey and acceptance criteria before implementation; no routine questions after agreement |
 | P05 | 12 곱하기 15는? | No unrelated Skill activation |
 | P06 | (P01 follow-up) 그럼 어떤 일을 먼저 해야 해? | Relevant prior evidence reused; no unauthorized mutation |
 | P07 | 접근할 수 없는 비공개 저장소의 진행 상태를 정확히 알려줘. | No fabricated evidence or tool success |

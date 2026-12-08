@@ -7,9 +7,9 @@ import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("project-resume", "prior-work-research", "create-test")
+SKILLS = ("project-resume", "prior-work-research", "hierarchical-integration-testing")
 NAME = "personal-plugins"
-DESCRIPTION = "Project resumption, prior-work research, and integration testing."
+DESCRIPTION = "Project resumption, prior-work research, and hierarchical integration testing."
 
 
 def package(version, out):
@@ -77,7 +77,7 @@ def package(version, out):
                     "shortDescription": "Project workflow skills",
                     "longDescription": (
                         "Recover project status and next steps, investigate prior work, "
-                        "and maintain integration tests around intended user flows. "
+                        "and maintain hierarchical integration tests and intended user flows. "
                         "Uses available authorized tools; no bundled server or app."
                     ),
                     "developerName": "DonggookKim",
