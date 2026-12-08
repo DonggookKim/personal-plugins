@@ -13,6 +13,8 @@ class ReleasePackageTest(unittest.TestCase):
     def test_openai_package_and_parity(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
+            self.assertIn("hierarchical-integration-testing", SKILLS)
+            self.assertNotIn("create-test", SKILLS)
             cli_path = package("0.1.1", out)
             openai_path = out / f"{NAME}-v0.1.1-openai.zip"
             expected = {cli_path.name, openai_path.name}

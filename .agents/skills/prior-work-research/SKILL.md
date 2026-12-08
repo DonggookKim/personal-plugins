@@ -54,7 +54,7 @@ Default to a bounded first pass: relevant internal/native sources, up to two ext
 
 ## 5. Recommend only when useful to the requested outcome
 
-Possible dispositions: USE_EXISTING, REUSE_UPSTREAM, EXTEND_OR_COMPOSE, POC, REFERENCE, BUILD_MINIMAL, DEFER. Explain the evidence for the smallest justified next step. For BUILD_MINIMAL identify concrete gaps, not merely an absence of search hits. For POC give hypothesis, baseline, inputs, success/failure, limitations and cost; hand off to create-test if available. A survey can simply record references and remaining questions without selecting a winner.
+Possible dispositions: USE_EXISTING, REUSE_UPSTREAM, EXTEND_OR_COMPOSE, POC, REFERENCE, BUILD_MINIMAL, DEFER. Explain the evidence for the smallest justified next step. For BUILD_MINIMAL identify concrete gaps, not merely an absence of search hits. For POC give hypothesis, baseline, inputs, success/failure, limitations and cost; hand off to hierarchical-integration-testing if available. A survey can simply record references and remaining questions without selecting a winner.
 
 Separate recommendation, user approval, and actual execution. No installation, purchase, testing, fabrication or implementation is implied by a recommendation. Do not claim successful adoption or measured performance without evidence.
 

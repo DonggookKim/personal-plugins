@@ -18,6 +18,7 @@ Scope: <subsystems included/excluded>
 - Boundaries / dependencies: <contracts, storage, external systems>
 - Expected outcomes: <semantic output, persistent state, relevant invariants>
 - Risk / priority: <P0/P1/P2 and reason>
+- Verification obligation IDs / hierarchy coverage (if applicable): <IDs and evidence>
 - Tests: <IT-001 path::test_name; E2E-001 path::test_name>
 - Coverage: covered | partial | gap | blocked
 - Remaining gaps / exclusions: <reason, next action>
