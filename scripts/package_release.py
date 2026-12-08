@@ -1,4 +1,4 @@
-"""Build versioned CLI marketplace and individual Skill ZIPs."""
+"""Build versioned CLI, standalone Skill, and portable OpenAI Plugin ZIPs."""
 import argparse
 import hashlib
 import json
@@ -60,6 +60,41 @@ def package(version, out):
         if name + "/SKILL.md" not in skill_files:
             raise ValueError("Missing Skill entrypoint: " + name)
         write_archive(out / f"{name}-v{version}.zip", skill_files)
+    openai_files = {
+        path[len(prefix):]: content
+        for path, content in files.items()
+        if path.startswith(prefix + "skills/")
+    }
+    openai_manifest = {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        **manifest,
+        "author": {"name": "DonggookKim"},
+        "repository": "https://github.com/DonggookKim/personal-plugins",
+        "extensions": {
+            "com.openai": {
+                "interface": {
+                    "displayName": "Personal Plugins",
+                    "shortDescription": "Project workflow skills",
+                    "longDescription": (
+                        "Recover project status and next steps, investigate prior work, "
+                        "and maintain integration tests around intended user flows. "
+                        "Uses available authorized tools; no bundled server or app."
+                    ),
+                    "developerName": "DonggookKim",
+                    "category": "Productivity",
+                    "capabilities": [],
+                    "defaultPrompt": [
+                        "우리 프로젝트 어디까지 진행했더라?",
+                        "만들기 전에 선행 연구와 구현 사례를 조사해줘.",
+                        "사용자 흐름을 기준으로 통합 테스트 공백을 찾아줘.",
+                    ],
+                }
+            }
+        },
+    }
+    assert len(openai_manifest["extensions"]["com.openai"]["interface"]["shortDescription"]) <= 30
+    openai_files["plugin.json"] = (json.dumps(openai_manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    write_archive(out / f"{NAME}-v{version}-openai.zip", openai_files)
     return archive
 
 
