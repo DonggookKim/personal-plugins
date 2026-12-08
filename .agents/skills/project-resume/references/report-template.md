@@ -7,8 +7,12 @@ Use this as a checklist, not a fixed-length format. Match the user's language an
 [Repository / workstream] — [target branch and SHA if known], [observed timestamp or date].
 [Current milestone, actual supported capabilities, and most important remaining gap in 2–3 sentences.]
 
+Chat scope (compact): [mode; last substantive work date and timezone; prior completed resume checkpoint if available; sessions discovered/reviewed if knowable; earlier results or dependencies included; coverage complete/partial/unknown/unavailable and reason]. Do not invent dates or counts. If expanded, state why. The repository scope is independent.
+
 ## Since last report
 [Baseline date/ref/source; meaningful changes, decisions and regressions.] If no trustworthy baseline, say "Current snapshot; previous comparison point unavailable." Do not label inferred history as a delta.
+
+Include newly delivered work results and changed pending tasks; distinguish confirmed user decisions from unacknowledged/unknown results. Avoid repeating unchanged already-reported results unless they remain actionable.
 
 ## Work inventory
 
