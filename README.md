@@ -96,7 +96,7 @@ claude plugin marketplace remove personal-plugins
 - 원본은 `.agents/skills/`에 하나만 유지합니다. Agent Skills 규격 및 상대 경로 참조를 유지하고 특정 에이전트/도구를 필수로 가정하지 않습니다.
 - main은 최신 통합본입니다. PR로 변경하고 main에 병합합니다.
 - 배포는 저장소 전체 SemVer 태그 `vMAJOR.MINOR.PATCH`로 구분합니다. 수정 PATCH, 기능 추가 MINOR, 호환성 변경 MAJOR를 기본으로 합니다. 게시된 태그나 ZIP을 덮어쓰지 않습니다.
-- PR에서 패키징 검증을 실행하고, 배포할 main commit에 태그를 지정하면 GitHub Actions가 ZIP 및 SHA-256 파일을 생성하여 Release를 게시합니다. main 병합만으로 사용자용 Release는 변경되지 않습니다.
+- PR에서 패키징 검증을 실행합니다. 태그 push 또는 GitHub 웹 Release 게시 시 Actions가 해당 태그의 소스로 ZIP 및 SHA-256 파일을 생성합니다. Release가 없으면 생성하고, 있으면 누락된 Asset만 추가합니다. 동일 이름의 기존 파일은 SHA-256을 비교하여 동일하면 유지하고 다르면 실패합니다. main 병합만으로 사용자용 Release는 변경되지 않습니다.
 
 ```bash
 git switch main
@@ -107,7 +107,17 @@ git tag -a v0.1.0 -m "Release v0.1.0"
 git push origin v0.1.0
 ```
 
-CLI Release ZIP에는 두 marketplace manifest와 각각의 host plugin manifest, 동일한 Skill 원본 복사본이 들어갑니다. 개별 ZIP에는 하나의 최상위 Skill 폴더와 SKILL.md 및 참조 파일이 들어갑니다. OpenAI ZIP은 루트 plugin.json(Agent Plugins 1.0) 및 skills/만 포함합니다. 세 종류 모두 동일 원본에서 생성하며 ZIP별 SHA-256 파일을 제공합니다. 생성물은 main에 커밋하지 않습니다. Actions에서 실패하면 원인을 수정하고 새 태그로 배포합니다. 실제 CLI 설치 테스트와 ChatGPT 일반 채팅에서의 Plugin 호출은 릴리스 검증 항목으로 유지합니다.
+웹에서 배포할 때는 [New release](https://github.com/DonggookKim/personal-plugins/releases/new)에서 새 SemVer 태그와 main을 선택하고 Publish release를 실행합니다. 태그 push와 release published가 모두 발생할 수 있으나 태그별 동시 실행을 직렬화하고 동일한 Asset은 건너뜁니다.
+
+기존 태그의 Release만 삭제/재생성하거나 과거 Workflow가 실패한 경우에는 최신 main의 Workflow를 수동 실행할 수 있습니다. 과거 태그에 최신 Workflow가 없으면 웹에서 Release를 다시 생성하는 것만으로는 실행되지 않을 수 있습니다.
+
+```bash
+gh workflow run release.yml --ref main -f tag=v0.1.1
+```
+
+또는 Actions → Validate and release plugins → Run workflow → Branch: main → tag: v0.1.1을 선택합니다. 반드시 기존 태그의 커밋을 빌드하며 태그 이동/Asset 덮어쓰기는 하지 않습니다. 빈 Release는 삭제하지 않고 복구할 수도 있습니다. 동일 이름의 파일 내용이 다르면 새 버전으로 릴리스하거나 원인을 확인해야 합니다.
+
+CLI Release ZIP에는 두 marketplace manifest와 각각의 host plugin manifest, 동일한 Skill 원본 복사본이 들어갑니다. 개별 ZIP에는 하나의 최상위 Skill 폴더와 SKILL.md 및 참조 파일이 들어갑니다. OpenAI ZIP은 루트 plugin.json(Agent Plugins 1.0) 및 skills/만 포함합니다. 세 종류 모두 동일 원본에서 생성하며 ZIP별 SHA-256 파일을 제공합니다. 생성물은 main에 커밋하지 않습니다. 게시 단계만 실패하면 같은 태그의 수동 실행으로 복구할 수 있습니다. 이미 배포된 패키지 내용을 변경할 때는 새 태그를 사용합니다. 실제 CLI 설치 테스트와 ChatGPT 일반 채팅에서의 Plugin 호출은 릴리스 검증 항목으로 유지합니다.
 
 공식 규격: [Agent Skills](https://agentskills.io/specification), [Codex CLI](https://learn.chatgpt.com/docs/cli/reference), [OpenAI Plugin 패키징](https://developers.openai.com/plugins/build/plugins), [Claude Code Marketplace](https://code.claude.com/docs/en/plugin-marketplaces).
 

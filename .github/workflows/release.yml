@@ -4,13 +4,40 @@ on:
     branches: [main]
   push:
     tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: plugin-release-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
 jobs:
-  package:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and verify archives and publishing logic
+        run: |
+          python scripts/package_release.py --version 0.0.0 --out dist
+          (cd dist && sha256sum -c *.sha256)
+          python -m unittest discover -s tests -p 'test_*release.py' -v
+  publish:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,23 +45,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Build and verify archive
+      - name: Build exact tagged source
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
-            git fetch origin main
-            git merge-base --is-ancestor HEAD origin/main
-            version="${GITHUB_REF_NAME#v}"
-          else
-            version=0.0.0
-          fi
-          python scripts/package_release.py --version "$version" --out dist
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          git fetch origin main --tags
+          commit="$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")"
+          git merge-base --is-ancestor "$commit" origin/main
+          git worktree add --detach "$RUNNER_TEMP/release-source" "$commit"
+          (
+            cd "$RUNNER_TEMP/release-source"
+            python scripts/package_release.py --version "${RELEASE_TAG#v}" --out "$GITHUB_WORKSPACE/dist"
+            python -m unittest discover -s tests -p test_package_release.py -v
+          )
           (cd dist && sha256sum -c *.sha256)
-          python -m unittest discover -s tests -p test_package_release.py -v
-      - name: Publish tagged release
-        if: github.event_name == 'push' && github.ref_type == 'tag'
+      - name: Publish or repair tagged release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --verify-tag --generate-notes
+          python scripts/publish_release.py "$RELEASE_TAG" dist
