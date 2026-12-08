@@ -1,4 +1,4 @@
-"""Build a versioned, local marketplace ZIP from canonical Agent Skills."""
+"""Build versioned CLI marketplace and individual Skill ZIPs."""
 import argparse
 import hashlib
 import json
@@ -21,14 +21,14 @@ def package(version, out):
     prefix = "plugins/" + NAME + "/"
     manifest = {"name": NAME, "version": version, "description": DESCRIPTION}
     add_json(prefix + ".codex-plugin/plugin.json", {**manifest, "skills": "./skills/"})
-    add_json(prefix + ".claude-plugin/plugin.json", manifest)
+    add_json(prefix + ".claude-plugin/plugin.json", {**manifest, "author": {"name": "DonggookKim"}})
     add_json(".agents/plugins/marketplace.json", {
         "name": NAME, "interface": {"displayName": "Personal Plugins"},
         "plugins": [{"name": NAME, "source": {"source": "local", "path": "./plugins/" + NAME},
                      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
                      "category": "Productivity"}]})
     add_json(".claude-plugin/marketplace.json", {
-        "name": NAME, "owner": {"name": "DonggookKim"},
+        "name": NAME, "owner": {"name": "DonggookKim"}, "description": DESCRIPTION,
         "plugins": [{"name": NAME, "source": "./plugins/" + NAME, "description": DESCRIPTION}]})
     for name in SKILLS:
         source = ROOT / ".agents" / "skills" / name
@@ -49,7 +49,21 @@ def package(version, out):
                     continue
                 files[prefix + "skills/" + name + "/" + rel.as_posix()] = path.read_bytes()
     out.mkdir(parents=True, exist_ok=True)
-    archive = out / f"{NAME}-v{version}.zip"
+    archive = write_archive(out / f"{NAME}-v{version}.zip", files)
+    for name in SKILLS:
+        skill_prefix = prefix + "skills/" + name + "/"
+        skill_files = {
+            name + "/" + path[len(skill_prefix):]: content
+            for path, content in files.items()
+            if path.startswith(skill_prefix)
+        }
+        if name + "/SKILL.md" not in skill_files:
+            raise ValueError("Missing Skill entrypoint: " + name)
+        write_archive(out / f"{name}-v{version}.zip", skill_files)
+    return archive
+
+
+def write_archive(archive, files):
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         for path, content in sorted(files.items()):
             info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))

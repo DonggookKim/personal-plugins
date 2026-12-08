@@ -1,15 +1,29 @@
 # Personal Plugins
 
-Codex, Claude Code 등 Agent Skills 지원 에이전트에서 재사용할 개인용 Skill과 개발 도구 모음입니다. MKM 등 실제 프로젝트 코드는 복제하지 않습니다.
+ChatGPT, Codex, Claude Code 등 Agent Skills 지원 에이전트에서 재사용할 개인용 Skill과 개발 도구 모음입니다. MKM 등 실제 프로젝트 코드는 복제하지 않습니다.
 
 ## Quick Start — GitHub Release
 
-사용자는 main이 아니라 [GitHub Releases](https://github.com/DonggookKim/personal-plugins/releases)의 게시된 버전을 설치합니다. 아래는 첫 릴리스 `v0.1.0` 예시입니다. 해당 릴리스가 게시되었는지 먼저 확인하고 원하는 태그로 바꾸세요. 저장소가 비공개이면 접근 권한과 `gh auth login`이 필요합니다.
+사용자는 main이 아니라 [GitHub Releases](https://github.com/DonggookKim/personal-plugins/releases)의 게시된 버전을 설치합니다. 아래는 `v0.1.1` 예시입니다. 해당 릴리스가 게시되었는지 먼저 확인하고 원하는 태그로 바꾸세요. 저장소가 비공개이면 접근 권한과 `gh auth login`이 필요합니다.
 
-공통 준비 (macOS/Linux/WSL, GitHub CLI 및 unzip 설치):
+### ChatGPT 개인 Skill
+
+[GitHub Releases](https://github.com/DonggookKim/personal-plugins/releases)에서 아래 개별 ZIP을 다운로드합니다. CLI용 `personal-plugins-*.zip`과 구분하세요.
+
+- `project-resume-v0.1.1.zip`
+- `prior-work-research-v0.1.1.zip`
+- `create-test-v0.1.1.zip`
+
+[ChatGPT Plugins](https://chatgpt.com/plugins) → Skills → 추가(또는 만들기) → 컴퓨터에서 업로드에서 각 ZIP을 별도로 등록합니다. 개인용으로 설치하고 검사가 끝나면 일반 채팅에서 자연어로 사용합니다. 공개 Plugin 제출은 별도 절차이며 초기 사용 범위에는 포함하지 않습니다. 새 릴리스는 기존 Skill과 중복 등록되지 않도록 현재 UI에서 제공하는 업데이트/교체 절차를 사용하고, 설치 상태와 호출을 확인합니다. GitHub Release가 원본이며 에디터에서 개선한 내용은 PR로 환원합니다.
+
+공식 안내: [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
+### CLI 공통 준비
+
+macOS/Linux/WSL, GitHub CLI 및 unzip 설치:
 
 ```bash
-TAG=v0.1.0
+TAG=v0.1.1
 DIR="$HOME/.local/share/personal-plugins/$TAG"
 mkdir -p "$DIR"
 gh release download "$TAG" --repo DonggookKim/personal-plugins \
@@ -25,7 +39,7 @@ codex plugin add personal-plugins@personal-plugins
 codex plugin list
 ```
 
-새 Codex 세션에서 `$project-resume`, `$prior-work-research`, `$create-test`를 요청합니다. 설치한 CLI가 plugin add를 지원하지 않으면 최신 CLI로 업데이트하거나 `codex` 실행 후 `/plugins`에서 marketplace의 personal-plugins를 설치합니다.
+새 Codex 세션에서 자연어로 요청하면 관련 Skill의 자동 호출을 기대할 수 있습니다. 명시적 확인에는 `$project-resume`, `$prior-work-research`, `$create-test`를 사용합니다. 설치한 CLI가 plugin add를 지원하지 않으면 최신 CLI로 업데이트하거나 `codex` 실행 후 `/plugins`에서 marketplace의 personal-plugins를 설치합니다.
 
 ### Claude Code CLI
 
@@ -36,7 +50,7 @@ claude plugin install personal-plugins@personal-plugins
 claude plugin list
 ```
 
-새 세션에서 `/personal-plugins:project-resume`, `/personal-plugins:prior-work-research`, `/personal-plugins:create-test`를 사용합니다.
+새 세션에서 자연어로 요청합니다. 명시적 확인에는 `/personal-plugins:project-resume`, `/personal-plugins:prior-work-research`, `/personal-plugins:create-test`를 사용합니다.
 
 ### 업데이트 및 롤백
 
@@ -62,7 +76,7 @@ claude plugin marketplace remove personal-plugins
 | [create-test](.agents/skills/create-test/SKILL.md) | 사용자 흐름 중심 Integration/E2E 테스트 | Plugin |
 | [opencode-benchmark](.agents/skills/opencode-benchmark/SKILL.md) | 이 저장소의 OpenCode 모델 비교 | 저장소 전용 (Release 태그 checkout 후 사용) |
 
-범용 Skill 세 개는 단일 Skill-only Plugin으로 배포합니다. 벤치마크는 저장소 루트의 코드·fixture 및 별도 upstream runner에 의존하므로 일반 Plugin에는 포함하지 않습니다. 실제 플랫폼별 자동 호출/행동 평가는 사용 과정에서 보완합니다.
+범용 Skill 세 개는 CLI용 단일 Skill-only Plugin 및 ChatGPT 개인용 개별 Skill ZIP으로 배포합니다. 벤치마크는 저장소 루트의 코드·fixture 및 별도 upstream runner에 의존하므로 일반 Plugin에는 포함하지 않습니다. 실제 플랫폼별 자동 호출/행동 평가는 사용 과정에서 보완합니다.
 
 ## 개발 및 릴리스
 
@@ -80,7 +94,7 @@ git tag -a v0.1.0 -m "Release v0.1.0"
 git push origin v0.1.0
 ```
 
-Release ZIP에는 두 marketplace manifest와 각각의 host plugin manifest, 동일한 Skill 원본 복사본이 들어갑니다. 생성물은 main에 커밋하지 않습니다. Actions에서 실패하면 원인을 수정하고 새 태그로 배포합니다. 실제 CLI 설치 테스트는 릴리스 검증 항목으로 유지합니다.
+CLI Release ZIP에는 두 marketplace manifest와 각각의 host plugin manifest, 동일한 Skill 원본 복사본이 들어갑니다. 개별 ZIP에는 하나의 최상위 Skill 폴더와 SKILL.md 및 참조 파일이 들어갑니다. 두 종류 모두 동일 원본에서 생성하며 ZIP별 SHA-256 파일을 제공합니다. 생성물은 main에 커밋하지 않습니다. Actions에서 실패하면 원인을 수정하고 새 태그로 배포합니다. 실제 CLI 설치 테스트는 릴리스 검증 항목으로 유지합니다.
 
 공식 규격: [Agent Skills](https://agentskills.io/specification), [Codex CLI](https://learn.chatgpt.com/docs/cli/reference), [OpenAI Plugin 패키징](https://developers.openai.com/plugins/build/plugins), [Claude Code Marketplace](https://code.claude.com/docs/en/plugin-marketplaces).
 
