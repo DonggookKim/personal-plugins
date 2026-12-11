@@ -31,7 +31,47 @@ ChatGPT, Codex, Claude Code 등 Agent Skills 지원 에이전트에서 재사용
 
 공식 안내: [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
-### CLI 공통 준비
+### Claude Code / Codex — 한 줄 Skill 설치 및 업데이트 (권장)
+
+아래 명령을 원하는 로컬 환경의 터미널에 복사하여 실행하세요. 최초 설치와 업데이트에 동일한 명령을 사용합니다. 에이전트 CLI 자체를 설치하지는 않습니다. Python 3.11 이상과 인터넷 연결이 필요하며 공개 Release를 사용하므로 GitHub 로그인, git clone, 관리자 권한은 필요하지 않습니다.
+
+macOS / Linux / WSL (bash, zsh; curl 필요):
+
+**Claude Code**
+```bash
+(set -e; p=$(mktemp); trap 'rm -f "$p"' EXIT; curl -fsSL https://raw.githubusercontent.com/DonggookKim/personal-plugins/main/scripts/install_skills.py -o "$p"; python3 "$p" --target claude)
+```
+
+**Codex**
+```bash
+(set -e; p=$(mktemp); trap 'rm -f "$p"' EXIT; curl -fsSL https://raw.githubusercontent.com/DonggookKim/personal-plugins/main/scripts/install_skills.py -o "$p"; python3 "$p" --target codex)
+```
+
+**두 에이전트 모두**
+```bash
+(set -e; p=$(mktemp); trap 'rm -f "$p"' EXIT; curl -fsSL https://raw.githubusercontent.com/DonggookKim/personal-plugins/main/scripts/install_skills.py -o "$p"; python3 "$p" --target all)
+```
+
+Windows 네이티브 PowerShell (Python Launcher `py` 필요):
+
+```powershell
+& { $p = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName() + '.py'); try { Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri 'https://raw.githubusercontent.com/DonggookKim/personal-plugins/main/scripts/install_skills.py' -OutFile $p; py -3 $p --target all; if ($LASTEXITCODE -ne 0) { throw 'Skill installation failed' } } finally { Remove-Item -LiteralPath $p -ErrorAction SilentlyContinue } }
+```
+
+Windows에서도 `--target all`을 `--target claude` 또는 `--target codex`로 바꾸면 개별 설치할 수 있습니다. WSL과 Windows 네이티브 환경의 사용자 디렉터리는 별개이므로 각각 사용하는 환경에서 실행합니다.
+
+- 최신 게시된 stable GitHub Release의 CLI ZIP과 SHA-256을 다운로드해 검증한 뒤, 배포용 Skill 디렉터리만 복사합니다. Release가 아직 게시 중이면 실패하며 재실행하면 됩니다. main의 미배포 Skill은 설치하지 않습니다.
+- 사용자 전역 `~/.claude/skills/` (설정된 경우 `CLAUDE_CONFIG_DIR/skills`) 및 `~/.agents/skills/`에 설치합니다. Windows에서도 사용자 홈을 기준으로 합니다. 심볼릭 링크 권한이 없어도 동작하도록 독립 복사본을 사용합니다.
+- 동일한 명령을 다시 실행하면 변경된 Skill을 교체하고, 새 Skill을 추가하고, 이전 Release에만 있던 설치기 관리 Skill을 제거합니다. 수정되지 않은 동일 버전은 건너뜁니다.
+- 기존의 별도 설치 Skill 또는 직접 수정한 관리 Skill은 덮어쓰지 않고 오류를 반환합니다. 모든 대상의 충돌 여부를 먼저 확인합니다. 실행 도중 파일시스템 오류가 나면 일부 Skill만 갱신될 수 있으므로 원인을 해결하고 다시 실행하세요.
+- 버전 고정/롤백: 명령의 `--target all` (또는 개별 대상) 뒤에 `--tag v0.1.1`처럼 게시된 태그를 추가합니다. `--uninstall`을 추가하면 설치기 관리 Skill만 제거합니다.
+- 실행 후 새 세션에서 Claude Code `/project-resume`, Codex `$project-resume`으로 확인합니다. 릴리스 버전에 따라 다른 Skill 이름은 달라질 수 있습니다.
+
+위 명령은 main에서 설치기 코드를 내려받아 실행합니다. 실행 전에 [설치기 원본](scripts/install_skills.py)을 검토할 수 있습니다. 설치기 자체까지 고정하려면 raw URL의 `main`을 검토한 commit SHA로 변경하세요. ZIP SHA-256은 손상 검출용이며 서명이나 설치기 자체의 인증을 대체하지 않습니다.
+
+**기존 Marketplace 사용자는 중복 설치에 주의:** 아래 Marketplace 방식으로 설치된 personal-plugins는 이 설치기가 자동 제거하지 않습니다. standalone 방식으로 이전하려면 먼저 해당 에이전트에서 기존 personal-plugins Plugin을 제거하거나 비활성화하세요. 다른 Plugin/Skill은 변경하지 않습니다.
+
+### CLI Marketplace 공통 준비 (기존 방식, 선택 사항)
 
 macOS/Linux/WSL, GitHub CLI 및 unzip 설치:
 
@@ -67,7 +107,7 @@ claude plugin list
 
 ### 업데이트 및 롤백
 
-새 버전의 Release를 위 공통 준비 명령으로 별도 디렉터리에 다운로드합니다. 해당 에이전트에서 기존 plugin과 marketplace를 제거하고 새 DIR로 설치 명령을 다시 수행하세요. 삭제는 이 Plugin의 등록에만 적용합니다. 이전 디렉터리를 남겨두면 같은 절차로 롤백할 수 있습니다.
+Marketplace 방식으로 설치한 경우 새 버전의 Release를 위 Marketplace 공통 준비 명령으로 별도 디렉터리에 다운로드합니다. standalone 설치는 위 한 줄 명령을 재실행하세요. 해당 에이전트에서 기존 plugin과 marketplace를 제거하고 새 DIR로 설치 명령을 다시 수행하세요. 삭제는 이 Plugin의 등록에만 적용합니다. 이전 디렉터리를 남겨두면 같은 절차로 롤백할 수 있습니다.
 
 ```bash
 # Codex
