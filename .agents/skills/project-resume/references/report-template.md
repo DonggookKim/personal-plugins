@@ -1,52 +1,51 @@
-# Status report template
+# Status report template — table first
 
-Use this as a checklist, not a fixed-length format. Match the user's language and scope; omit empty sections or say none found within scope. Keep the answer short enough to support a decision. Cite material claims inline using the available URLs or evidence locations.
+Use the user's language and standard Markdown (portable to chat, CLI and other clients). Default to the compact format below, not a narrative report. Internal evidence collection, delta reconciliation, status axes and read-only rules remain unchanged.
 
-## Current state
+## Default output contract
 
-[Repository / workstream] — [target branch and SHA if known], [observed timestamp or date].
-[Current milestone, actual supported capabilities, and most important remaining gap in 2–3 sentences.]
+For each distinct reporting unit selected by [session-scope.md](session-scope.md):
 
-Chat scope (compact): [mode; last substantive work date and timezone; prior completed resume checkpoint if available; sessions discovered/reviewed if knowable; earlier results or dependencies included; coverage complete/partial/unknown/unavailable and reason]. Do not invent dates or counts. If expanded, state why. The repository scope is independent.
+1. Heading: repository name (owner/name when needed), independent working path, or explicitly requested project/workstream. If the user named a subpath, identify that subpath in the heading.
+2. One compact scope line: last work date/timezone, branch and SHA if known/applicable, checkpoint or current snapshot, and material retrieval limitations (including inaccessible evidence and incomplete discovery). Include observed time, discovered/reviewed counts or expanded scope reason only as supported and useful; never invent them. Non-Git paths need no branch.
+3. Exactly one standard Markdown table with the following four columns, localized to the user's language.
 
-## Since last report
-[Baseline date/ref/source; meaningful changes, decisions and regressions.] If no trustworthy baseline, say "Current snapshot; previous comparison point unavailable." Do not label inferred history as a delta.
+| Work | Status | Progress | Remaining work |
+|---|---|---|---|
+| [Capability/task; link to relevant issue/PR if available] | [Summary status] | [Observed progress, evidence, meaningful delta] | [Next gap, blocker, prerequisite, decision or verification] |
 
-Include newly delivered work results and changed pending tasks; distinguish confirmed user decisions from unacknowledged/unknown results. Avoid repeating unchanged already-reported results unless they remain actionable.
+4. Immediately below that table, write **Recommended next work:** followed by one or two sentences. Name the highest-value actionable next step and optionally an independent parallel task, with a short reason. If blocked, recommend the unblock action. Do not present agent recommendations as confirmed user priorities.
 
-## Work inventory
+One task/goal per row, not one session or one issue by default. Use concise cells and link the relevant issue/PR, commit or check where available. Label unverified or reported-only claims. Emphasize genuinely new changes since a reliable comparable checkpoint in **bold**; do not emphasize inferred changes or fabricate a baseline. Compress unchanged completed work and omit irrelevant historical tasks, while retaining material open/blocked/deferred work and unresolved acceptance. Do not invent counts or percentages.
 
-| Workstream / capability | State and evidence | Remaining gap / dependency |
-|---|---|---|
-| [name, issue/PR links] | [implemented/integrated/reviewed/verified/deployed as applicable] | [specific missing acceptance criterion or next check] |
+Use consistent localized summary states: complete, awaiting review/verification (distinguish when relevant), in progress, not started, blocked, deferred/excluded, unknown. Suggested display order is complete, awaiting review/verification, in progress, not started, blocked, deferred/excluded, unknown; adapt only to highlight material risk or user priority. Keep implementation, merge, review, tests and operation distinct in the progress/remaining cells as needed. Never infer a completed capability from a merged PR or label alone. Show discrepancies and cleanup suggestions in the relevant row without performing them.
 
-Group by goal. Show completed, active and actionable backlog separately from blocked, deferred and unknown items when useful. Include the confirmed priority if available; label recommendations separately. Do not invent precise counts or percent complete.
+If the user specifies a repository/path, only its table appears; if several distinct targets are explicitly requested, show one table for each. With no target specified, output one table per identifiable active reporting unit in the authorized context, including independent non-Git paths. Do not combine unrelated repositories into a single table or duplicate one unit through aliases. If a known target is inaccessible, show an unknown/verification-needed row or a concise limitation rather than fabricating progress or silently dropping it. Note discovery limits if other units may be missing. No empty or invented tables for unidentified targets.
 
-## Discrepancies / cleanup candidates
+Keep detailed timelines, stage matrices, separate change tables and extensive reasoning for explicit detailed follow-ups. A short follow-up need not reproduce a full resume. Preserve material blockers, user decisions and cross-unit dependencies even in the compact default.
 
-[Observed mismatch → evidence → suggested action, with reason and any confirmation needed.] Do not perform these changes by default.
+## Synthetic example — unspecified target, two identifiable units
 
-## Next recommended work
+### example/ingestion
 
-1. [Concrete action, link] — why now; prerequisite; observable done condition.
-2. [Optional independent next action, same fields.]
+Scope: last work Dec 7, UTC+9; main M2; prior checkpoint Dec 6; chat coverage partial.
 
-If no action is ready, identify the unblock decision or evidence needed. Keep unrelated future ideas in a brief deferred section. If the user has already chosen a direction, align recommendations with it and highlight conflicts instead of silently substituting a new direction.
+| Work | Status | Progress | Remaining work |
+|---|---|---|---|
+| #21 ingestion | Awaiting verification | **Merged via #22**; unit check passed at H1 | Integration test at M2; closed issue acceptance unresolved |
+| #24 docs | Not started | Confirmed ready and independent | Write fixture documentation |
+| #23 dashboard | Blocked | Depends on accepted ingestion contract | Verify #21 first |
 
-## Limits
+**Recommended next work:** Verify ingestion at M2 to unblock the dashboard. Documentation can proceed independently.
 
-[Sources actually consulted, inaccessible history/local state/deployment/CI, incomplete search or mixed revisions, and what remains unverified.] Distinguish existing test evidence from tests you actually ran (status inquiry should not start execution).
+### example/client
 
-### Compact example (synthetic)
+Scope: last work Dec 5, UTC+9; main S2; current snapshot; earlier chat unavailable.
 
-Current phase: integrate the ingestion API. The handler is merged at main revision M2, but its end-to-end validation is not established. No previous report was available.
+| Work | Status | Progress | Remaining work |
+|---|---|---|---|
+| #11 recommendation tool | Awaiting verification | Engine unit tests passed at S2; deployment at S1 | Align deployment and verify live client invocation |
 
-| Work | Current state | Remaining |
-|---|---|---|
-| #21 ingestion | merged via #22; unit check on PR revision H1 passed | integration test for M2 not found |
-| #23 dashboard | blocked | depends on accepted ingestion contract |
-| #24 docs | ready | independent of #23 |
+**Recommended next work:** Verify deployment alignment and client invocation before claiming operational completion.
 
-Next: verify ingestion at M2 against the accepted contract, then unblock dashboard. Docs can proceed in parallel if the user chooses. Keep #21 open until acceptance is verified. Local changes and deployed revision are unknown. No writes or tests performed.
-
-All IDs and revisions above are illustrative, not actual repository evidence.
+If the request names only example/client, output only the second section. These are synthetic IDs and revisions; no real project evidence is implied.

@@ -1,6 +1,6 @@
 ---
 name: project-resume
-description: Reconstruct the current state of a repository or development project from live evidence and prior decisions, identify remaining work and dependencies, and recommend the next actionable steps. Use for "where were we?", "what is left?", "what should we do next?", "우리 어디까지 진행했더라?", "남은 작업이 뭐였지?", or project resumption after a session break. Read-only orientation, not an implementation or handoff-writing workflow.
+description: Reconstruct the current state of one or more repositories, working paths, or development projects from live evidence and prior decisions, identify remaining work and dependencies, and recommend the next actionable steps. Use for "where were we?", "what is left?", "what should we do next?", "우리 어디까지 진행했더라?", "남은 작업이 뭐였지?", or project resumption after a session break. Read-only orientation, not an implementation or handoff-writing workflow.
 ---
 
 # Project resume
@@ -9,9 +9,10 @@ Answer the user's real question: what works now, what remains, and what should h
 
 ## 1. Establish scope
 
-- Identify the repository, target branch (default branch unless specified), current goal, and whether the request concerns a whole project or a single workstream. Reuse unambiguous conversation/workspace context. Ask only if the target cannot be identified safely.
+- If the user explicitly names a repository, working path, project/workstream or set of targets, report only that scope. Otherwise discover all identifiable active work contexts within the accessible, authorized conversation/project/workspace context, not just the current directory or most recent repository. Respect an explicit project boundary; do not enumerate unrelated account repositories or scan arbitrary filesystem paths. Resolve each distinct repository or independent working path as a reporting unit, deduplicate aliases and nested paths belonging to the same work, and retain independent paths when their work differs. Follow [session-scope.md](references/session-scope.md). Ask only if meaningful scope cannot safely be established; multiple identifiable targets are not ambiguity.
+- Resolve the goal, target branch (default unless specified) and evidence independently for each unit; a non-Git path need not have a branch.
 - Find the last status report or explicitly requested comparison point when accessible. A remembered decision is a lead, not proof of live state. Do not ask for a checkpoint merely because none exists.
-- Default to `last-day` chat retrieval: identify the last substantive project activity date in the user's local timezone, then inspect project-related sessions active on that date plus outstanding work results and changes since a reliable prior resume report. Follow [session-scope.md](references/session-scope.md) for selection, bounded expansion and fallbacks. Exclude the current resume request itself from the activity anchor.
+- Default to `last-day` chat retrieval per reporting unit: identify its last substantive activity date in the user's local timezone, then inspect relevant sessions active on that date plus outstanding work results and changes since a reliable prior same-unit resume report. Follow [session-scope.md](references/session-scope.md) for selection, bounded expansion and fallbacks. Exclude the current resume request itself from the activity anchor.
 - Note the observation time, target ref and resolved SHA where available. Separate local workspace, PR head, integration branch and deployed revision.
 
 ## 2. Reconstruct intent and retrieve current evidence
@@ -23,7 +24,7 @@ Answer the user's real question: what works now, what remains, and what should h
 
 ## 3. Reconcile and classify
 
-Build a compact internal inventory grouped by user-facing capability or workstream, not simply issue number. For each material claim retain source, revision/time where relevant, and what that source establishes.
+Build a compact internal inventory for each reporting unit, grouped by user-facing capability or workstream, not simply issue number. Do not conflate identical issue numbers, revisions or decisions across repositories. For each material claim retain source, revision/time where relevant, and what that source establishes.
 
 - Separate implementation, integration/merge, review, testing and deployment. Mark an axis not applicable only with a reason. Completion is scoped to the actual acceptance criteria, not to the existence of a commit or a green check.
 - Classify each work item as complete, in progress, not started, awaiting verification, blocked, deferred/excluded, or unknown. State important missing or contradictory evidence explicitly.
@@ -32,10 +33,10 @@ Build a compact internal inventory grouped by user-facing capability or workstre
 
 ## 4. Report the change and choose what is actionable
 
-- If a reliable prior report or reconstructible baseline exists, report meaningful changes first: new completions, new work, regressions/blockers, changed decisions or priorities. Otherwise label the result a current snapshot; do not manufacture a delta.
+- If a reliable prior report or reconstructible baseline exists, emphasize meaningful changes within each unit's table: new completions, new work, regressions/blockers, changed decisions or priorities. Otherwise label the unit a current snapshot; do not manufacture a delta.
 - Identify prerequisites, blockers, independent/parallel work, and work waiting for a user decision, data or environment. Do not recommend blocked work as immediately executable.
-- Recommend one to three next actions, ranked by the confirmed goal, risk and dependencies. Include rationale, relevant issue/PR or proposed gap, prerequisites and observable completion/verification criteria. Distinguish user-assigned priority from your recommendation. If nothing is ready, identify the specific unblock action instead.
-- Use [report-template.md](references/report-template.md) as a flexible output contract. Lead with the current phase and answer, then changed/current state, remaining work, recommendations and limitations. Report the actual chat scope, checkpoint and retrieval limitations; distinguish reported results from user approval. Use the user's language. A narrow follow-up deserves a short answer, not a mandatory full report.
+- Recommend the highest-value next action and optionally an independent parallel action per reporting unit, in one or two sentences immediately below its table. Rank by confirmed goal, risk and dependencies. Include the key reason or prerequisite, with relevant evidence in the table; distinguish user priority from recommendation. If nothing is ready, name the unblock action.
+- Use [report-template.md](references/report-template.md) as the default table-first output contract: one standard Markdown table per distinct reporting unit, with exactly Work | Status | Progress | Remaining work (localized). Put a short scope line above and the 1–2 sentence next-work recommendation directly below each table. Keep material retrieval limitations visible and distinguish reported results from user approval. Do not add unrelated tables or long prose by default; detailed timelines and stage matrices are opt-in. A narrow follow-up deserves a short answer, not a mandatory full report.
 
 ## 5. Stop at the decision boundary
 
